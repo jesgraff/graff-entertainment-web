@@ -1,0 +1,96 @@
+/* Dedicated to the Find den ene media gallery. Keep the two columns at phone widths. */
+.find-media-row {
+  --frame-width: clamp(102px, 30vw, 190px);
+  display: grid;
+  grid-template-columns: minmax(0, var(--frame-width)) minmax(0, 1fr);
+  gap: clamp(8px, 2vw, 16px);
+  align-items: start;
+  max-width: 755px;
+  margin-block: 12px 30px;
+}
+.find-preview { min-width: 0; margin: 0; }
+.find-preview video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 276 / 600;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #10293e;
+}
+.find-preview-label {
+  display: block;
+  margin-top: 6px;
+  color: #1c4e60;
+  font-size: 13px;
+  font-weight: 800;
+}
+.find-shot-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  align-items: start;
+  min-width: 0;
+}
+.find-shot-carousel:has(.find-shot-arrows:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+.find-shot-track {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 0 0 5px;
+}
+.find-shot-track .shot {
+  flex: 0 0 min(var(--frame-width), 100%);
+  scroll-snap-align: start;
+}
+.find-shot-track .shot-img {
+  height: auto;
+  width: 100%;
+  aspect-ratio: 276 / 600;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 0;
+}
+.find-shot-track .shot-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+}
+.find-shot-track .shot-label { margin-top: 6px; }
+.find-shot-track .shot:focus-visible {
+  outline: 2px solid #087d80;
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.find-shot-arrows {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  min-height: calc(var(--frame-width) * 600 / 276);
+}
+.find-shot-arrows[hidden] { display: none; }
+.find-shot-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #b1d6cf;
+  border-radius: 50%;
+  color: #123342;
+  background: #fffefb;
+  font: 800 24px/1 system-ui, sans-serif;
+}
+.find-shot-arrow:hover:not(:disabled) { background: #dcf4ef; }
+.find-shot-arrow:focus-visible { outline: 2px solid #087d80; outline-offset: 2px; }
+.find-shot-arrow:disabled { opacity: .43; cursor: default; }
+.ge-lightbox .ge-lightbox-image { touch-action: pan-y pinch-zoom; }
