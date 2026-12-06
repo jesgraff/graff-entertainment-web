@@ -107,3 +107,6 @@
 .find-shot-arrow:focus-visible { outline: 2px solid #087d80; outline-offset: 2px; }
 .find-shot-arrow:disabled { opacity: .43; cursor: default; }
 .ge-lightbox .ge-lightbox-image { touch-action: pan-y pinch-zoom; }
+
+/* Keep the 200-level label visible in the cover screenshot, even on mobile. */
+.game-portrait img[src$="-gameplay-poster.webp"] { object-fit: contain; object-position: center; }
