@@ -1,12 +1,25 @@
 /* Dedicated to the Find den ene media gallery. Keep the two columns at phone widths. */
 .find-media-row {
-  --frame-width: clamp(102px, 30vw, 190px);
+  --shot-cols: 1;
+  --media-cols: 2;
+  --thumb-gap: 10px;
+  --thumb-gaps: 0px;
+  --row-gap: clamp(8px, 2vw, 16px);
+  --control-width: 44px;
+  --control-gap: 5px;
+  --frame-width: calc((100% - var(--row-gap) - var(--control-width) - var(--control-gap) - var(--thumb-gaps)) / var(--media-cols));
   display: grid;
   grid-template-columns: minmax(0, var(--frame-width)) minmax(0, 1fr);
-  gap: clamp(8px, 2vw, 16px);
+  gap: var(--row-gap);
   align-items: start;
-  max-width: 755px;
+  width: 100%;
   margin-block: 12px 30px;
+}
+@media (min-width: 700px) {
+  .find-media-row { --shot-cols: 2; --media-cols: 3; --thumb-gaps: 10px; }
+}
+@media (min-width: 1024px) {
+  .find-media-row { --shot-cols: 3; --media-cols: 4; --thumb-gaps: 20px; }
 }
 .find-preview { min-width: 0; margin: 0; }
 .find-preview video {
@@ -28,16 +41,16 @@
 .find-shot-carousel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 5px;
+  gap: var(--control-gap);
   align-items: start;
   min-width: 0;
 }
 .find-shot-carousel:has(.find-shot-arrows:not([hidden])) {
-  grid-template-columns: minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(0, 1fr) var(--control-width);
 }
 .find-shot-track {
   display: flex;
-  gap: 10px;
+  gap: var(--thumb-gap);
   min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -46,7 +59,7 @@
   padding: 0 0 5px;
 }
 .find-shot-track .shot {
-  flex: 0 0 min(var(--frame-width), 100%);
+  flex: 0 0 calc((100% - var(--thumb-gaps)) / var(--shot-cols));
   scroll-snap-align: start;
 }
 .find-shot-track .shot-img {
@@ -75,7 +88,7 @@
   display: grid;
   gap: 6px;
   align-content: center;
-  min-height: calc(var(--frame-width) * 600 / 276);
+  align-self: stretch;
 }
 .find-shot-arrows[hidden] { display: none; }
 .find-shot-arrow {
