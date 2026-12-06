@@ -69,6 +69,10 @@
     const el = event.target instanceof Element && event.target.closest('a[href],button,summary');
     if (!el || el.closest('.graff-analytics-ui') || el.matches(':disabled')) return;
     const app = appAt(location.pathname);
+    if (app === 'find-den-ene' && el.matches('.find-shot-arrow')) {
+      const item = el.matches('.find-shot-next') ? 'next' : 'previous';
+      return send('Screenshot gallery navigated', {lang, app, item});
+    }
     if (el.matches('button.shot')) {
       const i = Array.from(document.querySelectorAll('button.shot')).indexOf(el) + 1;
       return send('Screenshot opened', {lang, app, item: String(i)});
@@ -107,6 +111,15 @@
   }
   document.addEventListener('click', click, true);
   document.addEventListener('auxclick', click, true);
+  const gameplayVideos = new WeakSet();
+  document.addEventListener('playing', e => {
+    const video = e.target;
+    const app = appAt(location.pathname);
+    if (app !== 'find-den-ene' || !(video instanceof Element) || !video.matches('video[controls]') ||
+        gameplayVideos.has(video) || !preference() || typeof window.umami?.track !== 'function') return;
+    gameplayVideos.add(video);
+    send('Gameplay video played', {lang, app});
+  }, true);
   document.addEventListener('toggle', e => {
     const el = e.target;
     if (!(el instanceof Element) || !el.matches('details[open]')) return;
