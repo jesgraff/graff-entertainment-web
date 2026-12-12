@@ -1,4 +1,4 @@
 .game-card-clickable{position:relative;isolation:isolate}
-.game-card-link::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.game-card-link{position:absolute;inset:0;z-index:1;cursor:pointer;border-radius:inherit}
 .game-card-clickable .btn.secondary{position:relative;z-index:2}
-.game-card-clickable:has(.game-card-link:focus-visible){outline:3px solid #087d80;outline-offset:3px}
+.game-card-link:focus-visible{outline:3px solid #087d80;outline-offset:-3px}
