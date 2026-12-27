@@ -69,6 +69,12 @@
     const el = event.target instanceof Element && event.target.closest('a[href],button,summary');
     if (!el || el.closest('.graff-analytics-ui') || el.matches(':disabled')) return;
     const app = appAt(location.pathname);
+    if (app === 'puslehulen' && el.matches('[data-puzzle-prev],[data-puzzle-next]')) {
+      return send('Screenshot gallery navigated', {lang, app, item:el.matches('[data-puzzle-next]') ? 'next' : 'previous'});
+    }
+    if (app === 'puslehulen' && el.closest('.ge-puzzle-carousel')) {
+      return send('Screenshot opened', {lang, app, item:String(Array.from(document.querySelectorAll('.ge-puzzle-carousel figure a')).indexOf(el)+1)});
+    }
     if (app === 'find-den-ene' && el.matches('.find-shot-arrow')) {
       const item = el.matches('.find-shot-next') ? 'next' : 'previous';
       return send('Screenshot gallery navigated', {lang, app, item});
@@ -90,7 +96,7 @@
     const placement = el.closest('footer') ? 'footer' : el.closest('.dropdown-menu') ? 'menu' :
       el.closest('.crumbs') ? 'breadcrumb' : el.closest('header,nav') ? 'header' : 'page';
     if (url.hostname === 'apps.apple.com') {
-      const target = app || ({'6831670353':'find-den-ene','6831038615':'laer-klokken-med-drager','6832247317':'towers-away'}[url.pathname.match(/\/id(\d+)/)?.[1]]) || 'other';
+      const target = app || ({'6831670353':'find-den-ene','6831038615':'laer-klokken-med-drager','6832247317':'towers-away','6847783504':'puslehulen'}[url.pathname.match(/\/id(\d+)/)?.[1]]) || 'other';
       return send('App Store clicked', {lang, app:target, placement: app ? 'detail' : 'home'});
     }
     if (el.closest('.language-flags')) {
@@ -115,7 +121,7 @@
   document.addEventListener('playing', e => {
     const video = e.target;
     const app = appAt(location.pathname);
-    if (app !== 'find-den-ene' || !(video instanceof Element) || !video.matches('video[controls]') ||
+    if (!['find-den-ene','puslehulen'].includes(app) || !(video instanceof Element) || !video.matches('video[controls]') ||
         gameplayVideos.has(video) || !preference() || typeof window.umami?.track !== 'function') return;
     gameplayVideos.add(video);
     send('Gameplay video played', {lang, app});
